@@ -68,6 +68,24 @@ export function calculateGeometry(shapeId: string, vals: Record<string, number>)
         steps: [`V = ${p} × ${l} × ${t} = ${V} cm³`, `LP = 2 × (${p*l} + ${p*t} + ${l*t}) = ${LP} cm²`],
       };
     }
+    case 'prisma': {
+      const { la, ka, t } = vals;
+      const V = round2(la * t);
+      const LP = round2(2 * la + ka * t);
+      return {
+        results: [{ label: 'Volume', value: `${V} cm³` }, { label: 'Luas Permukaan', value: `${LP} cm²` }],
+        steps: [`V = ${la} × ${t} = ${V} cm³`, `LP = 2(${la}) + (${ka} × ${t}) = ${LP} cm²`],
+      };
+    }
+    case 'limas': {
+      const { la, t, lst } = vals;
+      const V = round2((1 / 3) * la * t);
+      const LP = round2(la + lst);
+      return {
+        results: [{ label: 'Volume', value: `${V} cm³` }, { label: 'Luas Permukaan', value: `${LP} cm²` }],
+        steps: [`V = 1/3 × ${la} × ${t} = ${V} cm³`, `LP = ${la} + ${lst} = ${LP} cm²`],
+      };
+    }
     case 'tabung': {
       const { r, t } = vals;
       const V = round2(PI * r * r * t);
