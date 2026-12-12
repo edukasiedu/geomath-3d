@@ -1,12 +1,9 @@
-import type { NextConfig } from 'next';
-
+﻿/** @type {import('next').NextConfig} */
 const isProd = process.env.NODE_ENV === 'production';
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   output: 'export',
-  images: {
-    unoptimized: true,
-  },
+  images: { unoptimized: true },
   basePath: isProd ? '/geomath-3d' : '',
   assetPrefix: isProd ? '/geomath-3d/' : '',
 };
